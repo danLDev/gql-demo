@@ -1,0 +1,13 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Invoice {
+  id: ID!
+  currencyCode: String
+  amount: Float!
+}
+
+type Query {
+  invoice(id: Int!): Invoice!
+}
