@@ -2,21 +2,34 @@
 # THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
 # ------------------------------------------------------
 
-type Invoice {
-  id: ID!
-  currencyCode: String
-  amount: Float!
-  vendorId: ID!
-  vendor: Vendor!
-}
-
 type Vendor {
   id: ID!
   name: String
   invoices: [Invoice!]!
 }
 
+type Invoice {
+  id: ID!
+  currencyCode: String
+  amount: Float!
+  vendorId: ID!
+  vendor: Vendor
+  statements: [Statement!]!
+}
+
+type Statement {
+  id: ID!
+  fileName: String!
+  invoiceIds: ID!
+  vendorId: ID!
+  someReallyExpensiveField: String!
+  invoices(amount_gte: Int): [Invoice!]!
+  vendor: Vendor!
+}
+
 type Query {
   invoice(id: Int!): Invoice!
+  invoices(amount_gte: Int): [Invoice!]!
   vendor(id: Int!): Vendor!
+  statement(id: Int!): Statement!
 }

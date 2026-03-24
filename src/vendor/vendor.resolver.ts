@@ -21,6 +21,6 @@ export class VendorResolver {
 
   @ResolveField(() => [Invoice])
   async invoices(@Parent() vendor: Vendor) {
-    return this.invoiceService.findMany({vendorId: vendor.id});
+    return this.invoiceService.findMany({vendorId: [vendor.id]});
   }
 }

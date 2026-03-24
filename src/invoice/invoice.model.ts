@@ -1,4 +1,5 @@
 import { Field, Float, ID, ObjectType } from '@nestjs/graphql';
+import { Vendor } from 'src/vendor/vendor.model';
 
 @ObjectType()
 export class Invoice {
@@ -13,4 +14,7 @@ export class Invoice {
 
   @Field(type => ID)
   vendorId: number;
+
+  @Field(type => Vendor, {nullable: true})
+  vendor?: Vendor;
 }
