@@ -10,4 +10,7 @@ export class Invoice {
 
   @Field(type => Float)
   amount: number;
+
+  @Field(type => ID)
+  vendorId: number;
 }

@@ -6,8 +6,17 @@ type Invoice {
   id: ID!
   currencyCode: String
   amount: Float!
+  vendorId: ID!
+  vendor: Vendor!
+}
+
+type Vendor {
+  id: ID!
+  name: String
+  invoices: [Invoice!]!
 }
 
 type Query {
   invoice(id: Int!): Invoice!
+  vendor(id: Int!): Vendor!
 }

@@ -1,7 +1,8 @@
 import { Module } from '@nestjs/common';
 import { GraphQLModule } from '@nestjs/graphql';
 import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
-import { InvoicesModule } from './invoices/invoices.module';
+import { InvoiceModule } from './invoice/invoice.module';
+import { VendorModule } from './vendor/vendor.module';
 import { join } from 'node:path';
 
 @Module({
@@ -12,7 +13,8 @@ import { join } from 'node:path';
       autoSchemaFile: join(process.cwd(), 'src/schema.gql'),
 
     }),
-    InvoicesModule,
+    InvoiceModule,
+    VendorModule,
   ],
 })
 export class AppModule {}
