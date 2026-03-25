@@ -1,11 +1,10 @@
-import { Int, Parent, ResolveField } from "@nestjs/graphql";
-import { Args, Query, Resolver } from "@nestjs/graphql";
-import { Statement } from "./statement.model";
-import { StatementService } from "./statement.service";
-import { InvoiceService } from "src/invoice/invoice.service";
+import { Args, Int, Parent, Query, ResolveField, Resolver } from "@nestjs/graphql";
 import { Invoice } from "src/invoice/invoice.model";
+import { InvoiceService } from "src/invoice/invoice.service";
 import { Vendor } from "src/vendor/vendor.model";
 import { VendorService } from "src/vendor/vendor.service";
+import { Statement } from "./statement.model";
+import { StatementService } from "./statement.service";
 
 @Resolver(() => Statement)
 export class StatementResolver {
@@ -15,6 +14,10 @@ export class StatementResolver {
     private vendorService: VendorService,
   ) {}
 
+  @Query(returns => [Statement])
+  async statements() {
+    return this.statementService.findMany({});
+  }
   
   @Query(returns => Statement)
   async statement(@Args('id', { type: () => Int }) id: number) {

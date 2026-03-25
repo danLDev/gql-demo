@@ -31,5 +31,6 @@ type Query {
   invoice(id: Int!): Invoice!
   invoices(amount_gte: Int): [Invoice!]!
   vendor(id: Int!): Vendor!
+  statements: [Statement!]!
   statement(id: Int!): Statement!
 }

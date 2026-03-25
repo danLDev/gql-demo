@@ -1,0 +1,31 @@
+query InvoicesWithVendors {
+    invoices {
+      	amount
+        vendor {
+            id
+            name
+        }
+    }
+}
+
+
+query FilteredInvoicesWithVendors {
+    invoices(amount_gte: 200) {
+      	amount
+        vendor {
+            id
+            name
+        }
+    }
+}
+
+
+
+query StatementsWithInvoicesGTE200 {
+    statements {
+      	invoices(amount_gte: 200) {
+        	amount
+          id
+        }
+    }
+}
